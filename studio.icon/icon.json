@@ -1,0 +1,243 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "extended-srgb:1.00000,1.00000,1.00000,1.00000",
+          "extended-srgb:0.91800,0.94300,0.98400,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": "system-dark"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Hinge",
+      "layers": [
+        {
+          "name": "Pivot",
+          "glass": true,
+          "image-name-specializations": [
+            {
+              "value": "PivotLight.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "Pivot.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "Pivot.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bearing",
+          "glass": false,
+          "image-name-specializations": [
+            {
+              "value": "BearingLight.svg"
+            },
+            {
+              "appearance": "dark",
+              "value": "Bearing.svg"
+            },
+            {
+              "appearance": "tinted",
+              "value": "Bearing.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.14000,0.14000,0.14000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.42
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Compass legs",
+      "layers": [
+        {
+          "name": "Left",
+          "image-name": "Left.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.96000,0.96000,0.96000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Right",
+          "image-name": "Right.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.82000,0.82000,0.82000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.58
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Android",
+      "layers": [
+        {
+          "name": "Eyes",
+          "image-name": "Eyes.svg",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.08000,0.08000,0.08000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Robot",
+          "image-name": "Robot.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.98000,0.98000,0.98000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Compass details",
+      "layers": [
+        {
+          "name": "Arc",
+          "image-name": "Arc.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.72000,0.72000,0.72000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Handle",
+          "image-name": "Handle.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.86000,0.86000,0.86000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Tips",
+          "image-name": "Tips.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.81000,0.81000,0.81000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.52
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.12
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "extended-srgb:1.00000,1.00000,1.00000,1.00000",
+          "extended-srgb:0.90980,0.92157,0.98431,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": "system-dark"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Studio",
+      "layers": [
+        {
+          "name": "Hinge",
+          "image-name": "Hinge.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Compass",
+          "image-name": "Compass.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.98039,0.98039,0.98039,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eyes",
+          "image-name": "Eyes.svg",
+          "glass": false,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.03922,0.03922,0.03922,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Robot",
+          "image-name": "Robot.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.76078,0.76078,0.76078,1.00000"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Smile",
+          "image-name": "Smile.svg",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.85098,0.85098,0.85098,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.29
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "name": "Front",
+      "layers": [
+        {
+          "name": "Front",
+          "glass": true,
+          "image-name": "Front.svg",
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.50588,0.50588,0.50588,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.46
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.13
+      }
+    },
+    {
+      "name": "Middle",
+      "layers": [
+        {
+          "name": "Middle",
+          "glass": true,
+          "image-name": "Middle.svg",
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.67451,0.67451,0.67451,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.46
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.09
+      }
+    },
+    {
+      "name": "Back",
+      "layers": [
+        {
+          "name": "Back",
+          "glass": true,
+          "image-name": "Back.svg",
+          "fill-specializations": [
+            {
+              "value": "automatic"
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "extended-srgb:0.81569,0.81569,0.81569,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.46
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
