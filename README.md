@@ -26,7 +26,7 @@
 
 # 🗺️ Project Overview
 
-Studio Icons makes the Android Studio icon match the rest of your Dock. Choose any compass color and preview it on light and dark backgrounds. Switch to **Clear** or **Tinted** in macOS and the icon follows along.
+Studio Icons replaces Android Studio’s white Dock icon with one that follows your macOS appearance.
 
 </div>
 
@@ -41,7 +41,7 @@ Studio Icons makes the Android Studio icon match the rest of your Dock. Choose a
 
 # 📲 Download
 
-Download the latest [Universal DMG](https://github.com/T8RIN/StudioIcons/releases/latest) for **Apple Silicon** and **Intel** Macs running **macOS 26 or later**.
+**macOS 26 or later** · Apple silicon and Intel · [10 languages](./Localizations)
 
 <a href="https://github.com/T8RIN/StudioIcons/releases/latest/download/StudioIcons.dmg"><img src="./artwork/github-blue.svg" height="60" alt="Download StudioIcons.dmg from GitHub"></a>
 
@@ -49,14 +49,46 @@ Download the latest [Universal DMG](https://github.com/T8RIN/StudioIcons/release
 
 # 💻 Installation Instructions
 
-1. Open [StudioIcons.dmg](https://github.com/T8RIN/StudioIcons/releases/latest/download/StudioIcons.dmg) and launch **Studio Icons.app** directly from the disk image.
-2. Pick a compass color and click **Install**. Studio Icons copies itself to `~/Applications`.
-3. If macOS asks you to choose an app, select **Android Studio.app** and click **Choose**.
-
-If you already installed the first build of 1.0.0, quit Studio Icons and replace the copy in `~/Applications` with the app from the DMG. Your saved color and LaunchAgent stay in place.
+1. Open [StudioIcons.dmg](https://github.com/T8RIN/StudioIcons/releases/latest/download/StudioIcons.dmg) and run **Studio Icons** from the disk image.
+2. Choose a preset or use **+** for a custom color, then click **Install**.
+3. If prompted, select **Android Studio.app**.
 
 > [!NOTE]
-> The app is ad-hoc signed and has not been notarized by Apple. macOS may block the first launch.
+> Apple hasn’t notarized this build, so macOS may block the first launch.
+
+# 🪟 Icon styles
+
+Choose an icon style in **System Settings → Appearance**. **Default** and **Dark** use your compass color. **Clear** and **Tinted** use the system colors.
+
+<p align="center">
+  <a href="./artwork/appearances.png"><img src="./artwork/appearances.png" width="99%" alt="Android Studio icons in all six macOS appearances"></a>
+</p>
+
+# 🌟 Settings
+
+Reopen **Studio Icons** in `~/Applications`.
+
+- **Apply** saves the new compass color.
+- **Disable** restores the original icon and removes the LaunchAgent.
+
+<details>
+<summary>What gets installed?</summary>
+
+Studio Icons sets a custom Finder icon and leaves Android Studio’s signed resources untouched. A LaunchAgent restores the icon after IDE updates.
+
+</details>
+
+<details>
+<summary>Troubleshooting</summary>
+
+| Problem | What to check |
+| --- | --- |
+| Android Studio wasn’t found | Check for `Android Studio.app` in `~/Applications` or `/Applications`. |
+| macOS blocked the change | Open **App Management** and enable **Studio Icons**. This also grants access to other apps. |
+| Another custom icon is in use | Select Android Studio in Finder, press **⌘I**, click the small icon at the top and press **Delete**. |
+| The Dock still shows the old icon | Quit and reopen Android Studio. |
+
+</details>
 
 <details>
 <summary>Build from source</summary>
@@ -69,75 +101,15 @@ cd StudioIcons
 ./build.sh --dmg
 ```
 
-The build produces a Universal app and `StudioIcons.dmg`.
+The disk image is in `build/StudioIcons.dmg`.
 
 </details>
-
-# 🪟 Icon styles
-
-Choose a style in **System Settings → Appearance → Icon & widget style**.
-
-| Style | Android Studio icon | Compass color |
-| :--- | :--- | :--- |
-| [Default and Dark](./artwork/accents.png) | Full color on a light or dark background | Your accent in Studio Icons |
-| [Clear](./artwork/appearances.png) | Translucent glass in light or dark mode | Follows macOS |
-| [Tinted](./artwork/appearances.png) | A monochrome icon in light or dark mode | Your system tint |
-
-# ✨ Features
-
-- **Compass colors**
-  - Choose a preset or click **+** to open the macOS color picker.
-  - Switch back from Clear or Tinted to see your chosen accent again.
-- **Automatic updates**
-  - A per-user LaunchAgent checks the icon at login and when you change your icon style.
-  - If an Android Studio update removes the custom icon, Studio Icons reapplies it.
-- **Finder integration**
-  - Studio Icons sets a custom Finder icon and leaves Android Studio’s signed resources untouched.
-  - If you already have a custom icon, the app asks you to remove it first.
-- **[10 languages](./Localizations)**
-  - English, Russian, German, French, Italian, Spanish, Brazilian Portuguese, Japanese, Korean and Simplified Chinese.
-
-<p align="center">
-  <a href="./artwork/appearances.png"><img src="./artwork/appearances.png" width="99%" alt="Android Studio icons in all six macOS appearances"></a>
-</p>
-
-# 🌟 Settings
-
-Reopen **Studio Icons** in `~/Applications`. The Liquid Glass window previews the light and dark icons side by side as you change the color. Click **Apply** to save it.
-
-<p align="center">
-  <a href="./artwork/settings.png"><img src="./artwork/settings.png" width="44%" alt="Studio Icons settings and compass color picker"></a>
-</p>
-
-- If macOS blocks the icon change, click **App Management** and enable **Studio Icons**, then try again. This permission also applies to other apps.
-- Click **Disable** to restore the original Android Studio icon and remove the LaunchAgent.
-
-<details>
-<summary>Troubleshooting</summary>
-
-| Problem | What to check |
-| --- | --- |
-| Android Studio wasn’t found | Studio Icons looks for `Android Studio.app` in `~/Applications` first, then `/Applications`. |
-| Android Studio already has a custom icon | To remove it, select Android Studio in Finder, press **⌘I**, select the small icon at the top and press **Delete**. |
-| The Dock still shows the previous icon | Quit and reopen Android Studio to refresh its Dock icon. |
-
-</details>
-
-# 📚 Tech stack & Open-source libraries
-
-- **Swift · AppKit** for the settings window and Finder icon updates
-- **Icon Composer** for the layered icons and their macOS appearances
-- **CryptoKit** to check whether the current icon is the one Studio Icons applied
-
-Studio Icons is an independent project and is not affiliated with Google or JetBrains.
 
 <div align="center">
 
 # ❤️ Find this repository useful?
 
 [Give Studio Icons a star](https://github.com/T8RIN/StudioIcons/stargazers) ⭐ and [follow me](https://github.com/T8RIN) for my next creations!
-
-See the wrong icon? [Open an issue](https://github.com/T8RIN/StudioIcons/issues/new) with your macOS version, Android Studio version and icon style.
 
 # ⚖️ [License](./LICENSE.md)
 
