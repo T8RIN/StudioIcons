@@ -52,6 +52,7 @@ Studio Icons replaces Android Studio’s white Dock icon with one that follows y
 1. Open [StudioIcons.dmg](https://github.com/T8RIN/StudioIcons/releases/latest/download/StudioIcons.dmg) and double-click **Studio Icons**.
 2. Choose a compass color or click **+** to pick your own, then click **Install**.
 3. If prompted, select **Android Studio.app** and click **Choose**.
+4. After changing the icon, quit and reopen **Android Studio**. If it’s pinned to the Dock, unpin it and pin it again.
 
 > [!NOTE]
 > The app is ad-hoc signed and has not been notarized by Apple. macOS may block the first launch.
@@ -101,7 +102,6 @@ Studio Icons sets a custom Finder icon and leaves Android Studio’s signed reso
 | Android Studio wasn’t found | Check for `Android Studio.app` in `~/Applications` or `/Applications`. |
 | macOS blocked the change | Open **App Management** and enable **Studio Icons**. This also grants access to other apps. |
 | Another custom icon is in use | Select Android Studio in Finder, press **⌘I**, click the small icon at the top and press **Delete**. |
-| The Dock still shows the old icon | Quit and reopen Android Studio. |
 
 </details>
 
