@@ -49,12 +49,27 @@ Studio Icons replaces Android Studio’s white Dock icon with one that follows y
 
 # 💻 Installation Instructions
 
-1. Open [StudioIcons.dmg](https://github.com/T8RIN/StudioIcons/releases/latest/download/StudioIcons.dmg) and run **Studio Icons** from the disk image.
-2. Choose a preset or use **+** for a custom color, then click **Install**.
-3. If prompted, select **Android Studio.app**.
+1. Open [StudioIcons.dmg](https://github.com/T8RIN/StudioIcons/releases/latest/download/StudioIcons.dmg) and double-click **Studio Icons**.
+2. Choose a compass color or click **+** to pick your own, then click **Install**.
+3. If prompted, select **Android Studio.app** and click **Choose**.
 
 > [!NOTE]
-> Apple hasn’t notarized this build, so macOS may block the first launch.
+> The app is ad-hoc signed and has not been notarized by Apple. macOS may block the first launch.
+
+<details>
+<summary>Build from source</summary>
+
+With Xcode 27.2 installed, run
+
+```sh
+git clone https://github.com/T8RIN/StudioIcons.git
+cd StudioIcons
+./build.sh --dmg
+```
+
+The Universal app and DMG appear in `build/`.
+
+</details>
 
 # 🪟 Icon styles
 
@@ -87,21 +102,6 @@ Studio Icons sets a custom Finder icon and leaves Android Studio’s signed reso
 | macOS blocked the change | Open **App Management** and enable **Studio Icons**. This also grants access to other apps. |
 | Another custom icon is in use | Select Android Studio in Finder, press **⌘I**, click the small icon at the top and press **Delete**. |
 | The Dock still shows the old icon | Quit and reopen Android Studio. |
-
-</details>
-
-<details>
-<summary>Build from source</summary>
-
-With Xcode 27.2 installed, run
-
-```sh
-git clone https://github.com/T8RIN/StudioIcons.git
-cd StudioIcons
-./build.sh --dmg
-```
-
-The disk image is in `build/StudioIcons.dmg`.
 
 </details>
 
