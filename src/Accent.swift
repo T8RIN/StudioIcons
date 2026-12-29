@@ -15,12 +15,12 @@ enum Accent: Equatable, Codable {
 
     var title: String {
         switch self {
-        case .blue: text("Синий", "Blue")
-        case .violet: text("Фиолетовый", "Violet")
-        case .pink: text("Розовый", "Pink")
-        case .orange: text("Оранжевый", "Orange")
-        case .green: text("Зелёный", "Green")
-        case .teal: text("Бирюзовый", "Teal")
+        case .blue: text("color.blue")
+        case .violet: text("color.violet")
+        case .pink: text("color.pink")
+        case .orange: text("color.orange")
+        case .green: text("color.green")
+        case .teal: text("color.teal")
         case .custom(let rgb): String(format: "#%06X", rgb)
         }
     }

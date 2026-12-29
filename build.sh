@@ -40,6 +40,7 @@ for style in RegularLight RegularDark; do
         -AppleIconAppearanceTintColor Blue
 done
 ditto "$previews" "$app/Contents/Resources/Previews"
+ditto Localizations "$app/Contents/Resources"
 cp LICENSE.md NOTICE "$app/Contents/Resources/"
 codesign --force --sign - "$app"
 codesign --verify --deep --strict --verbose "$app"

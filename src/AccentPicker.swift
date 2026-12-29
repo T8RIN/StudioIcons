@@ -34,10 +34,15 @@ final class AccentPicker: NSStackView {
         }
         let custom = NSButton(image: NSImage(), target: self, action: #selector(chooseColor))
         custom.isBordered = false
-        custom.toolTip = text("Свой цвет", "Custom color")
+        custom.toolTip = text("color.custom")
         swatches.append(custom)
         row.addArrangedSubview(custom)
-        addArrangedSubview(row)
+        row.edgeInsets = NSEdgeInsets(top: 7, left: 9, bottom: 7, right: 9)
+        row.heightAnchor.constraint(equalToConstant: 49).isActive = true
+        let glass = NSGlassEffectView()
+        glass.cornerRadius = 25
+        glass.contentView = row
+        addArrangedSubview(glass)
 
         label.font = .systemFont(ofSize: NSFont.smallSystemFontSize, weight: .medium)
         label.textColor = .secondaryLabelColor
@@ -57,19 +62,21 @@ final class AccentPicker: NSStackView {
 
     @objc private func chooseColor() {
         let panel = NSColorPanel.shared
-        panel.worksWhenModal = true
         panel.showsAlpha = false
         panel.isContinuous = true
-        panel.setTarget(nil)
+        let center = NotificationCenter.default
+        center.removeObserver(self, name: NSColorPanel.colorDidChangeNotification, object: panel)
         panel.color = selection.color
-        panel.setTarget(self)
-        panel.setAction(#selector(changeColor))
+        center.addObserver(self, selector: #selector(colorChanged),
+                           name: NSColorPanel.colorDidChangeNotification, object: panel)
         panel.makeKeyAndOrderFront(nil)
     }
 
-    @objc private func changeColor(_ sender: Any?) {
-        guard let panel = sender as? NSColorPanel else { return }
-        selection = .from(panel.color)
+    @objc private func colorChanged(_ note: Notification) {
+        guard let panel = note.object as? NSColorPanel, panel.isVisible else { return }
+        let color = Accent.from(panel.color)
+        guard color != selection else { return }
+        selection = color
         refresh()
     }
 

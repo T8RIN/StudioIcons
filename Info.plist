@@ -12,11 +12,6 @@
 	<string>StudioIcons</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.studioicons.utility</string>
-	<key>CFBundleLocalizations</key>
-	<array>
-		<string>ru</string>
-		<string>en</string>
-	</array>
 	<key>CFBundleName</key>
 	<string>Studio Icons</string>
 	<key>CFBundlePackageType</key>
@@ -24,7 +19,7 @@
 	<key>CFBundleShortVersionString</key>
 	<string>1.0.0</string>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>26.0</string>
 	<key>LSUIElement</key>

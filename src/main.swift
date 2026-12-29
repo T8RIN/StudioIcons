@@ -35,8 +35,7 @@ func install(accent: Accent = .selected) throws -> Bool {
           let executable = Bundle(url: tool)?.executableURL, let original = Bundle.main.executableURL,
           files.contentsEqual(atPath: executable.path, andPath: original.path),
           tool.resolvingSymlinksInPath().path == tool.path else {
-        throw Failure(text("В ~/Applications уже есть другая версия Studio Icons. Открой её или убери перед установкой.",
-                           "Another version of Studio Icons is in ~/Applications. Open it or move it before installing."))
+        throw Failure(text("install.existing"))
     }
     let found = try delivery.apply(interactive: true, preference: accent)
     Accent.selected = accent
@@ -56,8 +55,7 @@ func install(accent: Accent = .selected) throws -> Bool {
         let data = try PropertyListSerialization.data(fromPropertyList: job, format: .xml, options: 0)
         try data.write(to: agent, options: .atomic)
         guard try launchctl("bootstrap", domain, agent.path) else {
-            throw Failure(text("Не удалось включить LaunchAgent. Проверь разрешения в разделе «Объекты входа и расширения».",
-                               "Could not enable the LaunchAgent. Check Login Items & Extensions in System Settings."))
+            throw Failure(text("error.start"))
         }
     } catch {
         try? files.removeItem(at: agent)
@@ -70,82 +68,29 @@ func install(accent: Accent = .selected) throws -> Bool {
 func disable() throws {
     let service = "\(domain)/\(label)"
     if try launchctl("print", service), try !launchctl("bootout", service) {
-        throw Failure(text("Не удалось остановить LaunchAgent.", "Could not stop the LaunchAgent."))
+        throw Failure(text("error.stop"))
     }
     try delivery.restore()
     if files.fileExists(atPath: agent.path) { try files.removeItem(at: agent) }
 }
 
-func show(_ title: String, _ body: String, buttons: [String], picker: AccentPicker? = nil) -> NSApplication.ModalResponse {
-    let alert = NSAlert()
-    alert.messageText = title
-    alert.informativeText = body
-    for title in buttons { alert.addButton(withTitle: title) }
-    alert.accessoryView = picker
-    NSApp.activate(ignoringOtherApps: true)
-    defer {
-        if NSColorPanel.sharedColorPanelExists { NSColorPanel.shared.orderOut(nil) }
-    }
-    return alert.runModal()
-}
-
-func appManagement() {
-    if let url = URL(string: "x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AppBundles") {
-        workspace.open(url)
-    }
-}
-
-func manage() throws {
-    let done = text("Готово", "Done")
-    let picker = AccentPicker()
-    if files.fileExists(atPath: agent.path) {
-        let reply = show(
-            text("Цвет циркуля", "Compass color"),
-            text("Выбери цвет для светлого и тёмного значка Android Studio. Для прозрачного и тонированного цвет задаёт macOS.",
-                 "Choose a color for the light and dark Android Studio icons. macOS handles Clear and Tinted styles."),
-            buttons: [text("Применить", "Apply"), text("Управление приложениями", "App Management"), text("Отключить", "Disable")], picker: picker
-        )
-        if reply == .alertFirstButtonReturn { _ = try install(accent: picker.selection) }
-        if reply == .alertSecondButtonReturn { appManagement() }
-        if reply == .alertThirdButtonReturn { try disable() }
-        return
-    }
-    let reply = show(
-        text("Значок Android Studio", "Android Studio icon"),
-        text("Выбери цвет циркуля. Значок подстроится под оформление macOS. LaunchAgent вернёт его после обновления Android Studio.",
-             "Pick a compass color. The icon follows macOS, and a user LaunchAgent restores it after Android Studio updates."),
-        buttons: [text("Установить", "Install"), text("Отмена", "Cancel")], picker: picker
-    )
-    guard reply == .alertFirstButtonReturn else { return }
-    let found = try install(accent: picker.selection)
-    let body = found
-        ? text("Если в Dock остался старый значок, он обновится при следующем запуске Android Studio.", "If the old icon is still in the Dock, it will refresh the next time Android Studio opens.")
-        : text("Значок появится, когда Android Studio будет в ~/Applications или /Applications.", "The icon will be applied when Android Studio appears in ~/Applications or /Applications.")
-    _ = show(text("Установка завершена", "Studio Icons installed"), body + "\n\n" + text("Чтобы отключить, снова открой Studio Icons.", "Open Studio Icons again to disable it."), buttons: [done])
-}
-
 let app = NSApplication.shared
-app.setActivationPolicy(.accessory)
 let command = CommandLine.arguments.dropFirst().first
-do {
-    switch command {
-    case "--apply":
-        if files.fileExists(atPath: agent.path) { try delivery.apply() }
-    case "--install": print(try install() ? "Installed" : "Waiting for Android Studio")
-    case "--disable": try disable()
-    default: try manage()
-    }
-} catch CocoaError.userCancelled {
-    exit(0)
-} catch {
-    if ["--apply", "--install", "--disable"].contains(command) {
+if ["--apply", "--install", "--disable"].contains(command) {
+    app.setActivationPolicy(.accessory)
+    do {
+        switch command {
+        case "--install": print(try install() ? "Installed" : "Waiting for Android Studio")
+        case "--disable": try disable()
+        default: if files.fileExists(atPath: agent.path) { try delivery.apply() }
+        }
+    } catch {
         FileHandle.standardError.write(Data((error.localizedDescription + "\n").utf8))
-    } else if error is AccessDenied {
-        let reply = show("Studio Icons", error.localizedDescription,
-                         buttons: [text("Управление приложениями", "App Management"), text("Отмена", "Cancel")])
-        if reply == .alertFirstButtonReturn { appManagement() }
-    } else {
-        _ = show("Studio Icons", error.localizedDescription, buttons: ["OK"])
+        exit(1)
     }
-    exit(1)
+} else {
+    let controller = SettingsWindow()
+    app.setActivationPolicy(.regular)
+    app.delegate = controller
+    withExtendedLifetime(controller) { app.run() }
 }

@@ -5,8 +5,8 @@ import UniformTypeIdentifiers
 let files = FileManager.default
 let workspace = NSWorkspace.shared
 
-func text(_ ru: String, _ en: String) -> String {
-    Bundle.main.preferredLocalizations.first == "ru" ? ru : en
+func text(_ key: String) -> String {
+    NSLocalizedString(key, comment: "")
 }
 
 struct Failure: LocalizedError {
@@ -16,8 +16,7 @@ struct Failure: LocalizedError {
 
 struct AccessDenied: LocalizedError {
     var errorDescription: String? {
-        text("macOS не разрешила изменить значок. В разделе «Управление приложениями» можно включить Studio Icons и повторить попытку. Это разрешение распространяется и на другие приложения.",
-             "macOS blocked the icon change. You can enable Studio Icons in App Management and try again. This permission also applies to other apps.")
+        text("error.access")
     }
 }
 
@@ -78,9 +77,8 @@ struct IconDelivery {
     private func requestAccess(to studio: URL) throws -> URL {
         let panel = NSOpenPanel()
         panel.title = "Studio Icons"
-        panel.message = text("Выбери Android Studio, чтобы разрешить изменение её значка.",
-                             "Choose Android Studio to allow changing its icon.")
-        panel.prompt = text("Выбрать", "Choose")
+        panel.message = text("access.choose")
+        panel.prompt = text("action.choose")
         panel.allowedContentTypes = [.applicationBundle]
         panel.directoryURL = studio.deletingLastPathComponent()
         panel.allowsMultipleSelection = false
@@ -89,7 +87,7 @@ struct IconDelivery {
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK, let url = panel.url else { throw CocoaError(.userCancelled) }
         guard url.standardizedFileURL.path == studio.path, isStudio(url) else {
-            throw Failure(text("Выбери Android Studio.app в папке приложений.", "Select Android Studio.app in the Applications folder."))
+            throw Failure(text("access.wrong"))
         }
         return url
     }
@@ -103,8 +101,7 @@ struct IconDelivery {
         let previous = receipt
         let current = try customIcon(studio)
         if let current, previous?.assigned != current {
-            throw Failure(text("У Android Studio уже есть свой значок Finder. Он сохранён. Удали его в свойствах приложения, чтобы включить Studio Icons.",
-                               "Android Studio already has a custom Finder icon. Remove it in Get Info before enabling Studio Icons."))
+            throw Failure(text("error.custom"))
         }
         let artwork = tool.appendingPathComponent("Contents/Helpers/Studio Artwork.app")
         guard Bundle(url: artwork)?.bundleIdentifier == "local.studioicons.artwork" else {
